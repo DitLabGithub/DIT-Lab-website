@@ -1,13 +1,25 @@
 <?php
+/**
+ * AGENDA PAGE (overview of all events)
+ * Used automatically for the page with the slug "agenda".
+ *
+ * Where to edit:
+ * - Events: Agenda in the WordPress admin (sorted by the event date field)
+ * - How one event looks in the list: template-parts/card-agenda.php
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
 get_header();
 
-$agenda = new WP_Query( array(
+// All agenda items, soonest first
+
+$args = array(
 	'post_type'      => 'agenda',
 	'posts_per_page' => -1,
 	'meta_key'       => 'event_date',
 	'orderby'        => 'meta_value_num',
 	'order'          => 'ASC',
-) );
+);
+$agenda = new WP_Query( $args );
 ?>
 
 <main class="max-w-[940px] mx-auto px-4 py-10">

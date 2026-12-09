@@ -1,11 +1,23 @@
 <?php
+/**
+ * ARTIKELEN PAGE (overview of all articles, with search and filters)
+ * Used automatically for the page with the slug "artikelen".
+ *
+ * Where to edit:
+ * - Articles: Berichten (Posts) in the WordPress admin
+ * - Featured articles ("Uitgelicht"): tick "Bovenaan blog houden" (sticky) on an article
+ * - Categories and vakgebieden: Berichten > Categorieën / Tags
+ * - How one article looks in the list: template-parts/card-article.php
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
 get_header();
 
+// Read the search and filter choices from the URL (e.g. ?zoek=identiteit&categorie=projecten)
 $zoek      = sanitize_text_field($_GET['zoek'] ?? '');
 $categorie = sanitize_title($_GET['categorie'] ?? '');
 $vakgebied = sanitize_title($_GET['vakgebied'] ?? '');
 $sorteer   = in_array($_GET['sorteer'] ?? '', ['oudste', 'alfabetisch', 'leestijd'], true) ? $_GET['sorteer'] : '';
-$filtering = $zoek || $categorie || $vakgebied;
+$filtering = $zoek || $categorie || $vakgebied; // true when the visitor searched or filtered
 ?>
 
 <main class="max-w-[1400px] mx-auto px-6 py-12">
@@ -15,7 +27,7 @@ $filtering = $zoek || $categorie || $vakgebied;
     <h1 class="text-5xl font-bold text-[#4950BC] mb-6" style="font-family:'Space Grotesk'">Artikelen</h1>
     <p class="mb-4">Wat kun je verwachten?</p>
     <p class="text-[#4950BC] font-medium">• Projecten: Ontdek onze nieuwste digitale oplossingen en samenwerkingen.</p>
-    <p class="text-[#4950BC] font-medium">• Nieuwberichten: Bekijk wat er op de planning staat en wat er behaald is.</p>
+    <p class="text-[#4950BC] font-medium">• Nieuwsberichten: Bekijk wat er op de planning staat en wat er behaald is.</p>
   </div>
 
   <!-- Search + filters -->
@@ -66,8 +78,10 @@ $filtering = $zoek || $categorie || $vakgebied;
   <?php
   $sticky = get_option('sticky_posts');
   if (!$filtering && $sticky) :
+    // Max 3 featured (sticky) articles
     $featured = new WP_Query(['post__in' => $sticky, 'posts_per_page' => 3, 'ignore_sticky_posts' => 1]);
   ?>
+    <?php if ($featured->have_posts()) : ?>
     <section class="mb-14">
       <h2 class="text-2xl font-bold text-[#009E9E] mb-3" style="font-family:'Space Grotesk'">Uitgelicht</h2>
       <div class="bg-[#1A1F5E] rounded-2xl p-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -76,10 +90,12 @@ $filtering = $zoek || $categorie || $vakgebied;
         endwhile; wp_reset_postdata(); ?>
       </div>
     </section>
+    <?php endif; ?>
   <?php endif; ?>
 
   <!-- Alle artikelen -->
   <?php
+  // Build the article list based on the search, filters and sort choice
   $args = [
     'post_type'           => 'post',
     'paged'               => max(1, get_query_var('paged'), get_query_var('page')),
@@ -89,6 +105,7 @@ $filtering = $zoek || $categorie || $vakgebied;
   if ($categorie) $args['category_name'] = $categorie;
   if ($vakgebied) $args['tag'] = $vakgebied;
 
+  // Default sort (no case) is newest first
   switch ($sorteer) {
     case 'oudste':
       $args['order'] = 'ASC';
@@ -105,7 +122,13 @@ $filtering = $zoek || $categorie || $vakgebied;
   }
 
   $query  = new WP_Query($args);
-  $labels = ['' => 'Nieuw > oud', 'oudste' => 'Oud > nieuw', 'alfabetisch' => 'A > Z', 'leestijd' => 'Kort > lang'];
+  // Small text under "Alle artikelen" that shows the current sort order
+  $labels = [
+    ''            => 'Nieuw > oud',
+    'oudste'      => 'Oud > nieuw',
+    'alfabetisch' => 'A > Z',
+    'leestijd'    => 'Kort > lang',
+  ];
   ?>
 
   <section>

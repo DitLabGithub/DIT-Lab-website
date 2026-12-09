@@ -1,4 +1,16 @@
-<?php get_header(); ?>
+<?php
+/**
+ * AGENDA DETAIL PAGE (one event)
+ * Used automatically for every agenda item.
+ *
+ * Sections: title, image, text, contact form, other upcoming events.
+ *
+ * Where to edit:
+ * - Title, image, text and date: open the item in Agenda in the WordPress admin
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
+get_header();
+?>
 
 <main>
 	<?php while ( have_posts() ) : the_post(); ?>
@@ -16,6 +28,7 @@
 		</article>
 
 		<!-- Contact -->
+		<!-- TODO: this form doesn't send anything yet (no action). Replace it with the WPForms form from page-contact.php -->
 		<section class="max-w-2xl mx-auto px-6 py-16">
 			<h2 class="text-2xl font-bold text-ditlab-teal" style="font-family:'Space Grotesk'">Heb je vragen of wil je meer weten?</h2>
 			<h3 class="text-2xl font-bold text-ditlab-teal mb-2" style="font-family:'Space Grotesk'">Neem gerust contact op</h3>
@@ -43,14 +56,16 @@
 
 		<!-- Andere activiteiten -->
 		<?php
-		$related = new WP_Query( array(
+		// 3 other agenda items, soonest first
+		$args = array(
 			'post_type'      => 'agenda',
 			'posts_per_page' => 3,
 			'post__not_in'   => array( get_the_ID() ),
 			'meta_key'       => 'event_date',
 			'orderby'        => 'meta_value_num',
 			'order'          => 'ASC',
-		) );
+		);
+		$related = new WP_Query( $args );
 		?>
 
 		<?php if ( $related->have_posts() ) : ?>

@@ -1,4 +1,16 @@
-<?php get_header(); ?>
+<?php
+/**
+ * VACATURE DETAIL PAGE (one internship or graduation project)
+ * Used automatically for every vacature.
+ *
+ * Sections: title with function and start date, image, text, contact form, other vacatures.
+ *
+ * Where to edit:
+ * - Everything except the contact form: open the vacature in Vacatures in the WordPress admin
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
+get_header();
+?>
 
 <main>
 
@@ -25,7 +37,7 @@
 		<?php endif; ?>
 	</section>
 
-	<!-- Hero image -->
+	<!-- Hero image (uses the "hero afbeelding" field, or the featured image if that's empty) -->
 	<?php
 		$hero_img = get_field( 'hero_afbeelding' );
 	?>
@@ -47,6 +59,7 @@
 	</section>
 
 	<!-- Contact -->
+	<!-- TODO: this form doesn't send anything yet (no action). Replace it with the WPForms form from page-contact.php -->
 	<section class="max-w-2xl mx-auto px-6 py-16">
 		<h2 class="text-2xl font-bold text-ditlab-teal" style="font-family:'Space Grotesk'">Heb je vragen of wil je meer weten?</h2>
 		<h3 class="text-2xl font-bold text-ditlab-teal mb-2" style="font-family:'Space Grotesk'">Neem gerust contact op</h3>
@@ -74,11 +87,13 @@
 
 	<!-- Andere vacatures -->
 	<?php
-	$andere = new WP_Query( array(
+	// 3 other vacatures
+	$args = array(
 		'post_type'      => 'vacature',
 		'posts_per_page' => 3,
 		'post__not_in'   => array( get_the_ID() ),
-	) );
+	);
+	$andere = new WP_Query( $args );
 	?>
 	<?php if ( $andere->have_posts() ) : ?>
 	<section class="max-w-[1400px] mx-auto px-6 pb-16">

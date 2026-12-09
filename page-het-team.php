@@ -1,7 +1,16 @@
 <?php
-/* Het team page */
+/**
+ * HET TEAM PAGE (staff and current interns)
+ * Used automatically for the page with the slug "het-team".
+ *
+ * Where to edit:
+ * - Team members (name, photo, staff or intern): Team in the WordPress admin
+ * - How one person looks: template-parts/card-team.php
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
 get_header();
 
+// Gets all team members of one kind ('medewerker' or 'stagiair'), sorted A-Z
 function ditlab_team($soort) {
   return new WP_Query(array(
     'post_type' => 'teamlid',

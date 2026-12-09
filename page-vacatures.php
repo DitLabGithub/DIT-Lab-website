@@ -1,4 +1,15 @@
-<?php get_header(); ?>
+<?php
+/**
+ * VACATURES PAGE (overview of internships and graduation projects)
+ * Used automatically for the page with the slug "vacatures".
+ *
+ * Where to edit:
+ * - Vacatures: Vacatures in the WordPress admin
+ * - How one vacature looks in the list: template-parts/card-vacature.php
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
+get_header();
+?>
 
 <main class="mx-auto max-w-6xl px-6 py-12">
     <h1 class="mb-12 text-center font-heading text-4xl font-bold text-[#4950BC]">
@@ -6,10 +17,12 @@
     </h1>
 
     <?php
-    $vacatures = new WP_Query( array(
+    // All vacatures
+    $args = array(
         'post_type'      => 'vacature',
         'posts_per_page' => -1,
-    ) );
+    );
+    $vacatures = new WP_Query( $args );
     ?>
 
     <?php if ( $vacatures->have_posts() ) : ?>
