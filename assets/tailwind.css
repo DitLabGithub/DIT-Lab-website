@@ -373,9 +373,6 @@
   .inline-block {
     display: inline-block;
   }
-  .table {
-    display: table;
-  }
   .aspect-\[16\/9\] {
     aspect-ratio: 16/9;
   }
@@ -426,9 +423,6 @@
   }
   .min-h-screen {
     min-height: 100vh;
-  }
-  .w-2 {
-    width: calc(var(--spacing) * 2);
   }
   .w-2\/3 {
     width: calc(2 / 3 * 100%);
@@ -499,20 +493,11 @@
   .flex-1 {
     flex: 1;
   }
-  .flex-shrink {
-    flex-shrink: 1;
-  }
   .shrink-0 {
     flex-shrink: 0;
   }
-  .border-collapse {
-    border-collapse: collapse;
-  }
   .cursor-pointer {
     cursor: pointer;
-  }
-  .resize {
-    resize: both;
   }
   .list-disc {
     list-style-type: disc;
@@ -567,11 +552,6 @@
     margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
     margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
   }
-  :where(.space-y-4 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
-  }
   :where(.space-y-5 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
@@ -623,17 +603,11 @@
   .border-\[\#4950BC\] {
     border-color: #4950BC;
   }
-  .border-ditlab-blue {
-    border-color: var(--color-ditlab-blue);
-  }
   .border-ditlab-blue\/20 {
     border-color: color-mix(in srgb, #1A1F5E 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-ditlab-blue) 20%, transparent);
     }
-  }
-  .border-ditlab-purple {
-    border-color: var(--color-ditlab-purple);
   }
   .border-ditlab-purple\/40 {
     border-color: color-mix(in srgb, #4950BC 40%, transparent);
@@ -641,17 +615,11 @@
       border-color: color-mix(in oklab, var(--color-ditlab-purple) 40%, transparent);
     }
   }
-  .border-ditlab-teal {
-    border-color: var(--color-ditlab-teal);
-  }
   .border-ditlab-teal\/40 {
     border-color: color-mix(in srgb, #009E9E 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-ditlab-teal) 40%, transparent);
     }
-  }
-  .border-ditlab-title {
-    border-color: var(--color-ditlab-title);
   }
   .border-ditlab-title\/40 {
     border-color: color-mix(in srgb, #4950BC 40%, transparent);
@@ -938,10 +906,6 @@
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
-  }
   .blur {
     --tw-blur: blur(8px);
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
@@ -951,10 +915,6 @@
   }
   .backdrop-blur-sm {
     --tw-backdrop-blur: blur(var(--blur-sm));
-    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-  }
-  .backdrop-filter {
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
     backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   }
@@ -972,10 +932,6 @@
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .duration-200 {
-    --tw-duration: 200ms;
-    transition-duration: 200ms;
   }
   .duration-300 {
     --tw-duration: 300ms;
@@ -1023,12 +979,6 @@
       --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
-  }
-  .focus\:border-ditlab-teal:focus {
-    border-color: var(--color-ditlab-teal);
-  }
-  .focus\:bg-white:focus {
-    background-color: var(--color-white);
   }
   .focus\:ring-2:focus {
     --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
@@ -1141,9 +1091,6 @@
   }
   .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {
     display: none;
-  }
-  .focus\:\[\&\:\:placeholder\]\:opacity-0:focus::placeholder {
-    opacity: 0%;
   }
 }
 @layer base {
@@ -1336,6 +1283,107 @@
   border-radius: 0.75rem;
   opacity: 0.8;
 }
+.detail-form .wpforms-container {
+  margin: 0 !important;
+}
+.detail-form .wpforms-field {
+  padding: 0 0 12px 0 !important;
+}
+.detail-form .wpforms-field-label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.detail-form input[type="text"], .detail-form input[type="email"], .detail-form input[type="tel"], .detail-form textarea, .detail-form .ditlab-bijlage__box {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  background: #D5DAE8 !important;
+  border: 1px solid #8A8FD9 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  color: #1A1F5E !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.detail-form input::placeholder, .detail-form textarea::placeholder {
+  color: #5F6070 !important;
+  opacity: 1;
+}
+.detail-form textarea {
+  min-height: 180px !important;
+  resize: vertical;
+}
+.detail-form input:focus, .detail-form textarea:focus, .detail-form .ditlab-bijlage__box:focus-within {
+  outline: none !important;
+  background: #fff !important;
+  border-color: #009E9E !important;
+  box-shadow: none !important;
+}
+.detail-form input:focus::placeholder, .detail-form textarea:focus::placeholder {
+  opacity: 0;
+}
+.detail-form .ditlab-bijlage__box {
+  position: relative;
+  cursor: pointer;
+}
+.detail-form .ditlab-bijlage__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.detail-form .ditlab-bijlage__text {
+  display: block;
+  color: #5F6070;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.detail-form .wpforms-submit-container {
+  padding: 4px 0 0 0 !important;
+}
+.detail-form button[type="submit"] {
+  background: #009E9E !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 30px !important;
+  font-family: "Inter", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.detail-form button[type="submit"]:hover {
+  background: #4950BC !important;
+}
+.detail-form button[type="submit"]:active {
+  background: #0B0E33 !important;
+}
+.detail-form label.wpforms-error, .detail-form .wpforms-error-container, .detail-form .wpforms-error-container p {
+  color: #dc2626 !important;
+  font-size: 14px !important;
+}
+.detail-form input.wpforms-error, .detail-form textarea.wpforms-error {
+  border-color: #dc2626 !important;
+}
+.detail-form .wpforms-confirmation-container-full {
+  background: #4950BC !important;
+  border: none !important;
+  border-radius: 10px;
+}
+.detail-form .wpforms-confirmation-container-full, .detail-form .wpforms-confirmation-container-full p {
+  color: #fff !important;
+}
 @property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;
@@ -1418,11 +1466,6 @@
   syntax: "*";
   inherits: false;
   initial-value: 0 0 #0000;
-}
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
 }
 @property --tw-blur {
   syntax: "*";
@@ -1553,7 +1596,6 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
-      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
