@@ -1,8 +1,18 @@
 <?php
-// Page of one serious game.
+/**
+ * GAME DETAIL PAGE (one serious game, playable on the page)
+ * Used automatically for every game.
+ *
+ * Sections: title, short description, the game itself, controls, makers and improvers.
+ *
+ * Where to edit:
+ * - Everything (game link, description, controls, people): open the game in Games in the WordPress admin
+ * - Up to 4 makers and 4 improvers; empty ones are skipped
+ * - English text: open the page and click "Translate Site" in the top bar
+ */
 get_header();
 
-// Shows a list of people (makers or improvers). Empty slots are skipped.
+// Shows a list of people (makers or improvers). $prefix = 'creator' or 'improver'. Empty slots are skipped.
 function ditlab_show_people( $prefix, $heading ) {
 	$people = array();
 
@@ -56,6 +66,7 @@ function ditlab_show_people( $prefix, $heading ) {
 		</p>
 
 		<?php if ( get_field( 'game_url' ) ) : ?>
+			<!-- The game, loaded from its own website (game_url field) -->
 			<div id="game-wrap" class="relative mx-auto mt-10 max-w-[1000px] rounded-2xl bg-[#1A1F5E] p-3 md:p-5">
 				<iframe
 					id="game-frame"
@@ -79,6 +90,7 @@ function ditlab_show_people( $prefix, $heading ) {
 				</button>
 			</div>
 
+			<!-- Fullscreen button: tries real fullscreen, otherwise stretches the game over the screen -->
 			<script>
 	            (function () {
 		            var wrap  = document.getElementById('game-wrap');

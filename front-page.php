@@ -1,5 +1,19 @@
-<?php get_header(); ?>
-<?php $img = get_template_directory_uri() . '/assets/img/'; ?>
+<?php
+/**
+ * HOME PAGE
+ * Used automatically for the page set as homepage in Instellingen > Lezen (Settings > Reading).
+ *
+ * Sections: 1. intro with logos and photo, 2. three info cards, 3. latest articles.
+ *
+ * Where to edit:
+ * - Articles: Berichten (Posts) in the WordPress admin, the 3 newest show here
+ * - English text: open the page and click "Translate Site" in the top bar
+ * - Other text on this page is in this file
+ */
+get_header();
+
+$img = get_template_directory_uri() . '/assets/img/'; // Folder with the theme images
+?>
 
 <main class="max-w-[1400px] mx-auto px-6 py-12">
 
@@ -22,7 +36,7 @@
 			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn mt-6">Neem contact met ons op</a>
 		</div>
 
-		<!-- Photo placeholder -->
+		<!-- Hero photo (replace assets/img/heroPhoto.png to change it) -->
 		<img src="<?php echo get_template_directory_uri(); ?>/assets/img/heroPhoto.png"
      		alt="DIT-Lab"
      		class="w-full h-full object-cover rounded-xl">
@@ -44,11 +58,18 @@
 		<div class="group rounded-xl bg-white p-6 shadow-lg transition-all duration-300 hover:bg-ditlab-blue hover:-translate-y-2 hover:shadow-xl">
 			<h2 class="text-2xl font-bold text-ditlab-blue text-center transition-colors duration-300 group-hover:text-ditlab-teal">Wat doen we?</h2>
 			<ul class="mt-4 list-disc pl-5 text-sm text-ditlab-blue space-y-1 transition-colors duration-300 group-hover:text-white">
-				<li>Onderzoeken en experimenteren met nieuwe technologieën</li>
-				<li>Werken aan vraagstukken rondom digitale identiteit</li>
-				<li>Testen van innovatieve oplossingen voor publieke dienstverlening</li>
-				<li>Signaleren van kansen en risico's voor de toekomst</li>
-				<li>Inzetten van creatieve werkwijzen, zoals serious gaming</li>
+				<?php
+				// One bullet point per line
+				$wat_doen_we = array(
+					'Onderzoeken en experimenteren met nieuwe technologieën',
+					'Werken aan vraagstukken rondom digitale identiteit',
+					'Testen van innovatieve oplossingen voor publieke dienstverlening',
+					"Signaleren van kansen en risico's voor de toekomst",
+					'Inzetten van creatieve werkwijzen, zoals serious gaming',
+				);
+				foreach ( $wat_doen_we as $item ) : ?>
+					<li><?php echo esc_html( $item ); ?></li>
+				<?php endforeach; ?>
 			</ul>
 		</div>
 
@@ -67,6 +88,7 @@
 
 		<div class="grid md:grid-cols-3 gap-6">
 			<?php
+			// The 3 newest articles
 			$articles = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 3 ) );
 			if ( $articles->have_posts() ) :
 				while ( $articles->have_posts() ) : $articles->the_post();
