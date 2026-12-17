@@ -58,32 +58,8 @@ get_header();
 		<?php the_content(); ?>
 	</section>
 
-	<!-- Contact -->
-	<!-- TODO: this form doesn't send anything yet (no action). Replace it with the WPForms form from page-contact.php -->
-	<section class="max-w-2xl mx-auto px-6 py-16">
-		<h2 class="text-2xl font-bold text-ditlab-teal" style="font-family:'Space Grotesk'">Heb je vragen of wil je meer weten?</h2>
-		<h3 class="text-2xl font-bold text-ditlab-teal mb-2" style="font-family:'Space Grotesk'">Neem gerust contact op</h3>
-		<p class="text-sm text-gray-500 mb-6">Reactie binnen 5 werkdagen</p>
-
-		<form class="space-y-4">
-			<input type="text" placeholder="Voornaam*" required
-				class="w-full rounded-lg border border-ditlab-purple bg-gray-200 px-4 py-2 transition-colors duration-200 focus:border-ditlab-teal focus:bg-white focus:outline-none focus:[&::placeholder]:opacity-0">
-
-			<input type="email" placeholder="E-mailadres*" required
-				class="w-full rounded-lg border border-ditlab-purple bg-gray-200 px-4 py-2 transition-colors duration-200 focus:border-ditlab-teal focus:bg-white focus:outline-none focus:[&::placeholder]:opacity-0">
-
-			<input type="tel" placeholder="Telefoonnummer (optioneel)"
-				class="w-full rounded-lg border border-ditlab-purple bg-gray-200 px-4 py-2 transition-colors duration-200 focus:border-ditlab-teal focus:bg-white focus:outline-none focus:[&::placeholder]:opacity-0">
-
-			<textarea placeholder="Bericht*" required rows="5"
-				class="w-full rounded-lg border border-ditlab-purple bg-gray-200 px-4 py-2 transition-colors duration-200 focus:border-ditlab-teal focus:bg-white focus:outline-none focus:[&::placeholder]:opacity-0"></textarea>
-
-			<input type="file"
-				class="w-full rounded-lg border border-ditlab-purple bg-gray-200 px-4 py-2 text-sm transition-colors duration-200 focus:border-ditlab-teal focus:bg-white focus:outline-none">
-
-			<button type="submit" class="btn">Verzenden</button>
-		</form>
-	</section>
+	<!-- Contact (headings + form, see template-parts/detail-form.php) -->
+	<?php get_template_part( 'template-parts/detail-form' ); ?>
 
 	<!-- Andere vacatures -->
 	<?php
