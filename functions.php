@@ -231,3 +231,5 @@ function ditlab_agenda_date( $post_id ) {
 	if ( ! $date ) return '';
 	return ucfirst( date_i18n( 'l j-n-Y', strtotime( $date ) ) );
 }
+
+require get_template_directory() . '/inc/detail-form-upload.php';
