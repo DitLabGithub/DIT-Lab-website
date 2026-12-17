@@ -175,3 +175,138 @@
   border-radius: 0.75rem;
   opacity: 0.8;
 }
+
+/* ===== Detail page form (agenda, vacatures, artikelen) ===== */
+/* Looks like the "Form fields" style tile: grey-blue field, light purple border,
+   white with teal border when you type in it. */
+
+.detail-form .wpforms-container {
+  margin: 0 !important;
+}
+
+.detail-form .wpforms-field {
+  padding: 0 0 12px 0 !important;
+}
+
+/* hide labels, we use placeholders like in the Figma */
+.detail-form .wpforms-field-label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Default state */
+.detail-form input[type="text"],
+.detail-form input[type="email"],
+.detail-form input[type="tel"],
+.detail-form textarea,
+.detail-form .ditlab-bijlage__box {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  background: #D5DAE8 !important;
+  border: 1px solid #8A8FD9 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  color: #1A1F5E !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.detail-form input::placeholder,
+.detail-form textarea::placeholder {
+  color: #5F6070 !important;
+  opacity: 1;
+}
+
+.detail-form textarea {
+  min-height: 180px !important;
+  resize: vertical;
+}
+
+/* Active state (when you click in a field) */
+.detail-form input:focus,
+.detail-form textarea:focus,
+.detail-form .ditlab-bijlage__box:focus-within {
+  outline: none !important;
+  background: #fff !important;
+  border-color: #009E9E !important;
+  box-shadow: none !important;
+}
+
+.detail-form input:focus::placeholder,
+.detail-form textarea:focus::placeholder {
+  opacity: 0;
+}
+
+/* Bijlage field: the real file input is hidden, the box shows the text */
+.detail-form .ditlab-bijlage__box {
+  position: relative;
+  cursor: pointer;
+}
+
+.detail-form .ditlab-bijlage__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.detail-form .ditlab-bijlage__text {
+  display: block;
+  color: #5F6070;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Verzenden button */
+.detail-form .wpforms-submit-container {
+  padding: 4px 0 0 0 !important;
+}
+
+.detail-form button[type="submit"] {
+  background: #009E9E !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 30px !important;
+  font-family: "Inter", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.detail-form button[type="submit"]:hover  { background: #4950BC !important; }
+.detail-form button[type="submit"]:active { background: #0B0E33 !important; }
+
+/* Error messages (red, the page background is white) */
+.detail-form label.wpforms-error,
+.detail-form .wpforms-error-container,
+.detail-form .wpforms-error-container p {
+  color: #dc2626 !important;
+  font-size: 14px !important;
+}
+.detail-form input.wpforms-error,
+.detail-form textarea.wpforms-error {
+  border-color: #dc2626 !important;
+}
+
+/* "Bedankt" message after sending */
+.detail-form .wpforms-confirmation-container-full {
+  background: #4950BC !important;
+  border: none !important;
+  border-radius: 10px;
+}
+.detail-form .wpforms-confirmation-container-full,
+.detail-form .wpforms-confirmation-container-full p {
+  color: #fff !important;
+}
